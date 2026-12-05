@@ -124,6 +124,32 @@ main:not(.no-glass), .glass-card {
     transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
 }
 
+/* Glisse liquid glass (js/glass.js). Once a Glisse layer is mounted, the
+   element drops its CSS glass and the layer renders behind its content. */
+.has-glisse {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+.glisse-layer {
+    position: absolute;
+    inset: -1px; /* Cover the transparent 1px border too */
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.glisse-layer > .glisse-surface.lg-glass {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
 /* Specific styling for no-glass main (Index page text) */
 main.no-glass {
     /* Remove background/border */

@@ -1,3 +1,7 @@
+// Load the Glisse liquid glass module from the same folder as this script
+const glassModuleUrl = new URL('glass.js', document.currentScript.src).href;
+import(glassModuleUrl).catch(err => console.warn('Liquid glass failed to load, using CSS fallback:', err));
+
 document.addEventListener('DOMContentLoaded', () => {
     // Handle initial active state
     updateActiveState();
@@ -96,7 +100,10 @@ async function loadContent(url, scroll) {
         // 4. Adjust images
         adjustMultiplePictures();
 
-        // 5. Scroll to top
+        // 5. Re-apply liquid glass to the new content
+        if (window.refreshGlass) window.refreshGlass();
+
+        // 6. Scroll to top
         if (scroll) {
             window.scrollTo(0, 0);
         }
