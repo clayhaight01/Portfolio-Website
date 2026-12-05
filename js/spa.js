@@ -1,6 +1,10 @@
-// Load the Glisse liquid glass module from the same folder as this script
-const glassModuleUrl = new URL('glass.js', document.currentScript.src).href;
-import(glassModuleUrl).catch(err => console.warn('Liquid glass failed to load, using CSS fallback:', err));
+// Load the Glisse liquid glass module from the same folder as this script.
+// Glisse only refracts in Chromium, so other browsers (Safari, every iOS
+// browser) keep the CSS glass, which looks better there.
+if (/Chrom(?:e|ium)\//.test(navigator.userAgent)) {
+    const glassModuleUrl = new URL('glass.js', document.currentScript.src).href;
+    import(glassModuleUrl).catch(err => console.warn('Liquid glass failed to load, using CSS fallback:', err));
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     // Handle initial active state

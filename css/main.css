@@ -148,6 +148,11 @@ main:not(.no-glass), .glass-card {
     position: absolute;
     inset: 0;
     border-radius: inherit;
+
+    /* Match the site's lighter, more see-through glass rather than Glisse's
+       60% white default */
+    --lg-glass: var(--glass-bg);
+    --lg-blur: 30px;
 }
 
 /* Specific styling for no-glass main (Index page text) */
